@@ -221,8 +221,8 @@
 	@media (min-width: 640px) { .filters { grid-template-columns: minmax(180px, 1fr) auto auto; } .filters select { width: auto; } }
 	input, select, textarea { min-height: 44px; padding: 0.55rem 0.75rem; border-radius: 6px; width: 100%; background: var(--surface); color: var(--text); border: 1px solid var(--border); font: inherit; }
 	input[type='color'] { padding: 0.2rem; height: 44px; }
-	.cars { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); grid-auto-rows: max-content; align-content: start; gap: 0.5rem; max-height: 340px; overflow-y: auto; padding: 0.25rem; }
-	.car { display: flex; flex-direction: column; align-items: start; gap: 0.15rem; text-align: left; padding: 0.65rem 0.75rem; border-radius: 6px; cursor: pointer; min-height: 44px; background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+	.cars { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); grid-auto-rows: minmax(92px, auto); align-content: start; gap: 0.5rem; height: 340px; flex: none; overflow-y: auto; padding: 0.25rem; }
+	.car { height: 100%; display: flex; flex-direction: column; align-items: start; gap: 0.15rem; text-align: left; padding: 0.65rem 0.75rem; border-radius: 6px; cursor: pointer; min-height: 44px; background: var(--surface); color: var(--text); border: 1px solid var(--border); }
 	.car.selected { border-color: var(--accent); outline: 2px solid var(--accent); }
 	.car .chip { width: 100%; height: 6px; border-radius: 3px; border: 1px solid var(--border); }
 	.car-team { font-weight: 700; line-height: 1.15; }
