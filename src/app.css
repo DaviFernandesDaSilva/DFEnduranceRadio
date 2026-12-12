@@ -22,4 +22,4 @@ html[data-theme='dark'] {
 	--accent-strong: #19c2d8;
 	--on-accent: #04222b;
 }
-body { background: var(--bg); color: var(--text); font-family: 'Barlow', system-ui, sans-serif; }
+body { background: var(--bg); background-image: repeating-linear-gradient(45deg, transparent 0 10px, rgb(127 127 127 / 0.045) 10px 11px), repeating-linear-gradient(-45deg, transparent 0 10px, rgb(127 127 127 / 0.045) 10px 11px); color: var(--text); font-family: 'Barlow', system-ui, sans-serif; }
