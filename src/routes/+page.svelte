@@ -100,6 +100,7 @@
 	<meta property="og:image" content="/og.svg" />
 </svelte:head>
 
+<div class="team-stripe" style="background:linear-gradient(90deg, {card.color} 0 55%, var(--accent) 55% 80%, #e22718 80% 100%)"></div>
 <header>
 	<div>
 		<h1>DF Endurance Radio</h1>
@@ -129,17 +130,17 @@
 
 	<section class="editor">
 		<h2>{t.step1}</h2>
-		<div class="filters">
-			<input type="search" placeholder={t.search} bind:value={query} aria-label={t.search} />
-			<select bind:value={champFilter} aria-label="WEC / IMSA">
-				<option value="">{t.allChampionships}</option>
-				<option value="wec">WEC</option>
-				<option value="imsa">IMSA</option>
-			</select>
-			<select bind:value={classFilter} aria-label={t.raceClass}>
-				<option value="">{t.allClasses}</option>
-				{#each classesHere as c}<option value={c}>{c}</option>{/each}
-			</select>
+		<input type="search" class="search" placeholder={t.search} bind:value={query} aria-label={t.search} />
+		<div class="tabs" role="group" aria-label="WEC / IMSA">
+			<button type="button" class:selected={champFilter === ''} onclick={() => (champFilter = '')}>{t.allChampionships}</button>
+			<button type="button" class:selected={champFilter === 'wec'} onclick={() => (champFilter = 'wec')}>WEC</button>
+			<button type="button" class:selected={champFilter === 'imsa'} onclick={() => (champFilter = 'imsa')}>IMSA</button>
+		</div>
+		<div class="chips" role="group" aria-label={t.raceClass}>
+			<button type="button" class:selected={classFilter === ''} onclick={() => (classFilter = '')}>{t.allClasses}</button>
+			{#each classesHere as c}
+				<button type="button" class:selected={classFilter === c} onclick={() => (classFilter = c)}>{c}</button>
+			{/each}
 		</div>
 		<div class="cars">
 			<button type="button" class="car" class:selected={custom} onclick={startCustom}>
@@ -198,40 +199,55 @@
 <footer>{t.footer}</footer>
 
 <style>
-	header { display: flex; justify-content: space-between; align-items: start; gap: 1rem; max-width: 1200px; margin: 0 auto; padding: 1.25rem 1rem 0.5rem; }
-	header h1 { margin: 0; font-size: 1.6rem; font-weight: 800; text-transform: uppercase; }
-	header p { margin: 0.15rem 0 0; color: var(--muted); }
+	/* Direcao: BMW M (getdesign) — canvas quase-preto/claro tecnico, cantos vivos,
+	   labels uppercase espacadas, hairlines, faixa de cor como assinatura. */
+	.team-stripe { height: 4px; }
+	header { display: flex; justify-content: space-between; align-items: start; gap: 1rem; max-width: 1240px; margin: 0 auto; padding: 1.5rem 1rem 0.75rem; }
+	header h1 { margin: 0; font-size: clamp(1.5rem, 4vw, 2.4rem); font-weight: 800; text-transform: uppercase; letter-spacing: 0.01em; line-height: 1; }
+	header p { margin: 0.4rem 0 0; color: var(--muted); text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.72rem; font-weight: 700; }
 	.header-actions { display: flex; gap: 0.5rem; }
-	.header-actions select, .header-actions button { min-height: 44px; padding: 0 0.8rem; border-radius: 6px; cursor: pointer; background: var(--surface); color: var(--text); border: 1px solid var(--border); font-weight: 700; }
-	main { max-width: 1200px; margin: 0 auto; padding: 1rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+	.header-actions select, .header-actions button { min-height: 44px; padding: 0 0.8rem; border-radius: 2px; cursor: pointer; background: transparent; color: var(--text); border: 1px solid var(--border); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; }
+	main { max-width: 1240px; margin: 0 auto; padding: 1rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
 	@media (min-width: 900px) {
-		main { grid-template-columns: minmax(0, 520px) minmax(0, 1fr); }
+		main { grid-template-columns: minmax(0, 540px) minmax(0, 1fr); }
 		.preview { position: sticky; top: 1rem; align-self: start; }
 	}
 	.preview { display: flex; flex-direction: column; gap: 0.75rem; position: sticky; top: 0.5rem; z-index: 5; background: var(--bg); padding-bottom: 0.5rem; }
-	.card-wrap { width: min(100%, 42vh); margin: 0 auto; border: 1px solid var(--border); box-shadow: 0 12px 32px rgb(0 0 0 / 0.25); }
-	.chip-custom { background: repeating-linear-gradient(45deg, var(--accent) 0 8px, transparent 8px 16px); }
+	.card-wrap { width: min(100%, 42vh); margin: 0 auto; border: 1px solid var(--border); box-shadow: 0 16px 40px rgb(0 0 0 / 0.35); }
 	@media (min-width: 900px) { .card-wrap { width: 100%; } }
-	.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-	.primary { min-height: 52px; border: 0; border-radius: 6px; cursor: pointer; background: var(--accent); color: var(--on-accent); font-weight: 800; font-size: 1rem; }
-	.status { margin: 0; color: var(--muted); font-weight: 600; }
+	.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+	.primary { min-height: 52px; border: 1px solid var(--text); border-radius: 2px; cursor: pointer; background: var(--text); color: var(--bg); font-weight: 800; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.12em; transition: background 0.15s, color 0.15s; }
+	.primary:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+	.status { margin: 0; color: var(--muted); font-weight: 600; font-size: 0.85rem; }
 	.editor { display: flex; flex-direction: column; gap: 0.9rem; min-width: 0; }
-	.editor h2 { margin: 0.6rem 0 0; font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.05em; }
-	.filters { display: grid; grid-template-columns: 1fr; gap: 0.5rem; }
-	@media (min-width: 640px) { .filters { grid-template-columns: minmax(180px, 1fr) auto auto; } .filters select { width: auto; } }
-	input, select, textarea { min-height: 44px; padding: 0.55rem 0.75rem; border-radius: 6px; width: 100%; background: var(--surface); color: var(--text); border: 1px solid var(--border); font: inherit; }
-	input[type='color'] { padding: 0.2rem; height: 44px; }
-	.cars { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); grid-auto-rows: minmax(92px, auto); align-content: start; gap: 0.5rem; height: 340px; flex: none; overflow-y: auto; padding: 0.25rem; }
-	.car { height: 100%; display: flex; flex-direction: column; align-items: start; gap: 0.15rem; text-align: left; padding: 0.65rem 0.75rem; border-radius: 6px; cursor: pointer; min-height: 44px; background: var(--surface); color: var(--text); border: 1px solid var(--border); }
-	.car.selected { border-color: var(--accent); outline: 2px solid var(--accent); }
-	.car .chip { width: 100%; height: 6px; border-radius: 3px; border: 1px solid var(--border); }
+	.editor h2 { margin: 1.2rem 0 0; padding-top: 1.2rem; border-top: 1px solid var(--border); font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.18em; }
+	.editor h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+	input, select, textarea { min-height: 48px; padding: 0.6rem 0.8rem; border-radius: 2px; width: 100%; background: var(--surface); color: var(--text); border: 1px solid var(--border); font: inherit; }
+	input:focus, select:focus, textarea:focus { border-color: var(--accent); outline: none; }
+	input[type='color'] { padding: 0.2rem; height: 48px; }
+	.search { font-size: 1rem; }
+	.tabs { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--border); }
+	.tabs button { min-height: 46px; border: 0; border-right: 1px solid var(--border); background: transparent; color: var(--muted); cursor: pointer; font-weight: 800; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.8rem; }
+	.tabs button:last-child { border-right: 0; }
+	.tabs button.selected { background: var(--text); color: var(--bg); }
+	.chips { display: flex; gap: 0.4rem; overflow-x: auto; padding-bottom: 0.25rem; scrollbar-width: none; }
+	.chips button { flex: none; min-height: 38px; padding: 0 0.85rem; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--muted); cursor: pointer; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.06em; }
+	.chips button.selected { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+	.cars { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); grid-auto-rows: minmax(92px, auto); align-content: start; gap: 1px; background: var(--border); border: 1px solid var(--border); height: 340px; flex: none; overflow-y: auto; }
+	.car { height: 100%; display: flex; flex-direction: column; align-items: start; gap: 0.15rem; text-align: left; padding: 0.7rem 0.8rem; border-radius: 0; cursor: pointer; background: var(--surface); color: var(--text); border: 0; position: relative; }
+	.car:hover { background: var(--surface-2); }
+	.car.selected { box-shadow: inset 0 0 0 2px var(--accent); }
+	.car .chip { width: 100%; height: 4px; }
+	.chip-custom { background: repeating-linear-gradient(45deg, var(--accent) 0 8px, transparent 8px 16px); }
+	.car strong { font-size: 1.05rem; letter-spacing: 0.02em; }
 	.car-team { font-weight: 700; line-height: 1.15; }
-	.car small { color: var(--muted); }
-	.segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
-	.segmented button { min-height: 44px; border-radius: 6px; cursor: pointer; font-weight: 700; background: var(--surface); color: var(--text); border: 1px solid var(--border); }
-	.segmented button.selected { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
-	.field { display: flex; flex-direction: column; gap: 0.35rem; font-weight: 600; font-size: 0.9rem; }
+	.car small { color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.68rem; }
+	.segmented { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--border); }
+	.segmented button { min-height: 48px; border: 0; background: transparent; color: var(--muted); cursor: pointer; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.8rem; }
+	.segmented button.selected { background: var(--text); color: var(--bg); }
+	.field { display: flex; flex-direction: column; gap: 0.35rem; font-weight: 700; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+	.field input, .field select, .field textarea { color: var(--text); text-transform: none; letter-spacing: normal; font-size: 1rem; font-weight: 500; }
 	.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-	footer { max-width: 1200px; margin: 0 auto; padding: 0.5rem 1rem 2rem; color: var(--muted); font-size: 0.85rem; }
-	:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+	footer { max-width: 1240px; margin: 0 auto; padding: 0.5rem 1rem 2rem; color: var(--muted); font-size: 0.8rem; }
+	:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>
