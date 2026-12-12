@@ -19,7 +19,7 @@
 	let champFilter = $state<'' | Championship>('');
 	let classFilter = $state<'' | RaceClass>('');
 	let custom = $state(false);
-	let status = $state('');
+	let status = $state<'' | 'copied' | 'downloaded' | 'copyFailed' | 'downloadFailed'>('');
 	let cardNode = $state<HTMLElement | null>(null);
 	let ready = $state(false);
 
@@ -79,15 +79,15 @@
 	}
 	async function onCopy() {
 		if (!cardNode) return;
-		try { await copyCardImage(cardNode); status = t.copied; }
-		catch { status = t.copyFailed; }
+		try { await copyCardImage(cardNode); status = 'copied'; }
+		catch { status = 'copyFailed'; }
 	}
 	async function onDownload() {
 		if (!cardNode) return;
 		try {
 			await downloadCardPng(cardNode, `df-endurance-radio-${card.number || 'card'}.png`);
-			status = t.downloaded;
-		} catch { status = t.downloadFailed; }
+			status = 'downloaded';
+		} catch { status = 'downloadFailed'; }
 	}
 </script>
 
@@ -124,7 +124,7 @@
 			<button type="button" class="primary" onclick={onCopy}>{t.copyImage}</button>
 			<button type="button" class="primary" onclick={onDownload}>{t.downloadPng}</button>
 		</div>
-		{#if status}<p class="status" role="status">{status}</p>{/if}
+		{#if status}<p class="status" role="status">{t[status]}</p>{/if}
 	</section>
 
 	<section class="editor">
@@ -143,7 +143,10 @@
 		</div>
 		<div class="cars">
 			<button type="button" class="car" class:selected={custom} onclick={startCustom}>
-				<strong>+</strong><span class="car-team">{t.customTeam}</span>
+				<span class="chip chip-custom"></span>
+				<strong>+</strong>
+				<span class="car-team">{t.customTeam}</span>
+				<small>{t.customHint}</small>
 			</button>
 			{#each results as car (car.id)}
 				<button type="button" class="car" class:selected={!custom && card.presetId === car.id}
@@ -206,7 +209,8 @@
 		.preview { position: sticky; top: 1rem; align-self: start; }
 	}
 	.preview { display: flex; flex-direction: column; gap: 0.75rem; position: sticky; top: 0.5rem; z-index: 5; background: var(--bg); padding-bottom: 0.5rem; }
-	.card-wrap { width: min(100%, 42vh); margin: 0 auto; }
+	.card-wrap { width: min(100%, 42vh); margin: 0 auto; border: 1px solid var(--border); box-shadow: 0 12px 32px rgb(0 0 0 / 0.25); }
+	.chip-custom { background: repeating-linear-gradient(45deg, var(--accent) 0 8px, transparent 8px 16px); }
 	@media (min-width: 900px) { .card-wrap { width: 100%; } }
 	.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
 	.primary { min-height: 52px; border: 0; border-radius: 6px; cursor: pointer; background: var(--accent); color: var(--on-accent); font-weight: 800; font-size: 1rem; }
@@ -214,10 +218,10 @@
 	.editor { display: flex; flex-direction: column; gap: 0.9rem; min-width: 0; }
 	.editor h2 { margin: 0.6rem 0 0; font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.05em; }
 	.filters { display: grid; grid-template-columns: 1fr; gap: 0.5rem; }
-	@media (min-width: 640px) { .filters { grid-template-columns: 1fr auto auto; } }
+	@media (min-width: 640px) { .filters { grid-template-columns: minmax(180px, 1fr) auto auto; } .filters select { width: auto; } }
 	input, select, textarea { min-height: 44px; padding: 0.55rem 0.75rem; border-radius: 6px; width: 100%; background: var(--surface); color: var(--text); border: 1px solid var(--border); font: inherit; }
 	input[type='color'] { padding: 0.2rem; height: 44px; }
-	.cars { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0.5rem; max-height: 340px; overflow: auto; padding-right: 0.25rem; }
+	.cars { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0.5rem; max-height: 340px; overflow: auto; padding: 0.25rem; mask-image: linear-gradient(to bottom, black calc(100% - 28px), transparent); }
 	.car { display: flex; flex-direction: column; align-items: start; gap: 0.15rem; text-align: left; padding: 0.65rem 0.75rem; border-radius: 6px; cursor: pointer; min-height: 44px; background: var(--surface); color: var(--text); border: 1px solid var(--border); }
 	.car.selected { border-color: var(--accent); outline: 2px solid var(--accent); }
 	.car .chip { width: 100%; height: 6px; border-radius: 3px; border: 1px solid var(--border); }
