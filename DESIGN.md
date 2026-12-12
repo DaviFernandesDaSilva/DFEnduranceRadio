@@ -17,3 +17,11 @@ grade de carros como celulas de especificacao separadas por hairline, abas
 WEC/IMSA e chips de classe no lugar de selects, botoes primarios uppercase.
 Assinatura: faixa de 4px no topo na cor da equipe selecionada + acento + vermelho.
 O card em si nao muda (fiel a referencia WEC).
+
+## Redesign v2 2026-12-12 (pedido do Davi: agressivo, tech, de piloto)
+Referencias getdesign: Ferrari, Lamborghini, BMW M, Nike + broadcast de competicao.
+Textura de carbono no fundo, titulo gigante em italico inclinado com barra vermelha,
+numero fantasma vazado do carro atras da previa (na cor da equipe), sombra dura
+deslocada na cor da equipe, botoes/abas/chips em paralelogramo (clip-path),
+tiles com canto cortado, numero grande em italico e barra lateral na cor da equipe,
+dados em monospace, vermelho #e10600 escasso como energia. Card nao muda.
