@@ -3,6 +3,7 @@
 	import RadioCard from '$lib/card/RadioCard.svelte';
 	import PhotoUpload from '$lib/editor/PhotoUpload.svelte';
 	import { ALL_CARS, searchCars } from '$lib/data/catalog';
+	import { loadPresetPhoto } from '$lib/data/photos';
 	import {
 		NAME_MAX, QUOTE_MAX, defaultState, stateFromPreset, stateFromQuery, stateToQuery,
 		type CardState
@@ -22,6 +23,7 @@
 	let status = $state<'' | 'copied' | 'downloaded' | 'copyFailed' | 'downloadFailed'>('');
 	let cardNode = $state<HTMLElement | null>(null);
 	let ready = $state(false);
+	let presetPhotoUrl = $state<string | undefined>(undefined);
 
 	const t = $derived(dict[locale]);
 	const results = $derived(searchCars(ALL_CARS, query, champFilter || undefined, classFilter || undefined));
@@ -55,6 +57,17 @@
 	$effect(() => {
 		if (classFilter && !classesHere.includes(classFilter)) classFilter = '';
 	});
+
+	$effect(() => {
+		const slug = card.presetPhoto;
+		presetPhotoUrl = undefined;
+		if (!slug) return;
+		let live = true;
+		loadPresetPhoto(slug).then((url) => { if (live) presetPhotoUrl = url; });
+		return () => { live = false; };
+	});
+
+	const displayCard = $derived({ ...card, carPhoto: card.carPhoto ?? presetPhotoUrl });
 
 	$effect(() => {
 		void card.quote; void card.speakerName; void card.presetId;
@@ -120,7 +133,7 @@
 
 <main style="--team:{card.color}">
 	<section class="preview"><span class="ghost-number" aria-hidden="true">{card.number}</span>
-		<div class="card-wrap" bind:this={cardNode}><RadioCard state={card} /></div>
+		<div class="card-wrap" bind:this={cardNode}><RadioCard state={displayCard} /></div>
 		<div class="actions">
 			<button type="button" class="primary" onclick={onCopy}>{t.copyImage}</button>
 			<button type="button" class="primary" onclick={onDownload}>{t.downloadPng}</button>

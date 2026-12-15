@@ -15,6 +15,7 @@ export interface CardState {
 	speakerName: string;
 	quote: string;
 	carPhoto?: string;
+	presetPhoto?: string;
 	driverPhoto?: string;
 	carPhotoPos: PhotoPos;
 	driverPhotoPos: PhotoPos;
@@ -44,7 +45,8 @@ export function stateFromPreset(car: CarPreset, prev?: CardState): CardState {
 		speaker: prev?.speaker ?? 'driver',
 		speakerName: prev?.speakerName ?? '',
 		quote: prev?.quote ?? '',
-		carPhoto: prev?.carPhoto ?? car.photo,
+		carPhoto: prev?.carPhoto,
+		presetPhoto: car.photo,
 		driverPhoto: prev?.driverPhoto,
 		carPhotoPos: { x: 50, y: 50 },
 		driverPhotoPos: prev?.driverPhotoPos ?? { x: 50, y: 50 }

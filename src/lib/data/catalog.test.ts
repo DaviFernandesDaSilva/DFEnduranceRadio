@@ -58,3 +58,10 @@ describe('catalogo 2027', () => {
 		}
 	});
 });
+
+
+describe('fotos preset', () => {
+	it('every car model has a preset photo slug', () => {
+		for (const car of ALL_CARS) expect(car.photo, car.carModel).toBeTruthy();
+	});
+});

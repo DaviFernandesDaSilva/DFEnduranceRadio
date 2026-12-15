@@ -1,8 +1,12 @@
 import { ALL_CLASSES, type CarPreset, type Championship, type RaceClass } from '../types';
 import { WEC_2027 } from './wec-2027';
 import { IMSA_2027 } from './imsa-2027';
+import { photoSlugForModel } from './photos';
 
-export const ALL_CARS: CarPreset[] = [...WEC_2027, ...IMSA_2027];
+export const ALL_CARS: CarPreset[] = [...WEC_2027, ...IMSA_2027].map((car) => ({
+	...car,
+	photo: photoSlugForModel(car.carModel)
+}));
 
 export function validateCatalog(cars: CarPreset[]): string[] {
 	const errors: string[] = [];
